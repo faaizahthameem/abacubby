@@ -2919,6 +2919,8 @@ document.addEventListener("keydown", e => {
 });
 
 boot();
+// abacubby.vercel.app/privacy and /terms open the notice directly, so other sites can link to it.
+{ const page = /^\/(privacy|terms)\/?$/.exec(location.pathname); if (page) { document.title = (page[1] === "terms" ? "Terms of use" : "Privacy notice") + " · Abacubby"; renderLegal(page[1]); try { history.replaceState(null, "", "/" + location.search + location.hash); } catch (e) {} } }
 </script>
 
 </body></html>
